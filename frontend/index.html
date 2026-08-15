@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>BhojanConnect | Maa Santoshi Bhojan Bhandar</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+
+                <span>🍃</span>
+
+                <div>
+                    <h2>BhojanConnect</h2>
+                    <p>Maa Santoshi Bhojan Bhandar</p>
+                </div>
+
+            </div>
+
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="#home">Home</a>
+
+                <a href="#today">Today's Menu</a>
+
+                <a href="#weekly">Weekly Menu</a>
+
+                <a href="#feedback">Feedback</a>
+
+                <a href="#contact">Contact</a>
+
+            </div>
+
+
+            <button
+                class="menu-btn"
+                onclick="toggleMenu()"
+            >
+                ☰
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p class="tagline">
+                🌿 100% PURE VEGETARIAN
+            </p>
+
+            <h1>
+                Ghar Jaisa Khana,
+                <span>Apno Jaisa Pyaar</span>
+            </h1>
+
+            <p>
+                Fresh, hygienic and homely vegetarian food
+                served with love.
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a
+                    href="#today"
+                    class="btn primary"
+                >
+                    View Today's Menu
+                </a>
+
+
+                <a
+                    href="#feedback"
+                    class="btn secondary"
+                >
+                    Give Feedback
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TODAY'S MENU -->
+
+    <section id="today" class="section">
+
+        <div class="heading">
+
+            <p>TODAY'S SPECIAL</p>
+
+            <h2>Today's Menu</h2>
+
+            <span id="currentDate"></span>
+
+        </div>
+
+
+        <div class="today-menu">
+
+
+            <div class="meal-card">
+
+                <div class="meal-icon">
+                    🌅
+                </div>
+
+                <h3>Breakfast</h3>
+
+                <p id="todayBreakfast">
+                    Loading...
+                </p>
+
+            </div>
+
+
+            <div class="meal-card featured">
+
+                <div class="meal-icon">
+                    ☀️
+                </div>
+
+                <h3>Lunch</h3>
+
+                <p id="todayLunch">
+                    Loading...
+                </p>
+
+            </div>
+
+
+            <div class="meal-card">
+
+                <div class="meal-icon">
+                    🌙
+                </div>
+
+                <h3>Dinner</h3>
+
+                <p id="todayDinner">
+                    Loading...
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WEEKLY MENU -->
+
+    <section id="weekly" class="section weekly">
+
+        <div class="heading">
+
+            <p>COMPLETE WEEK</p>
+
+            <h2>Weekly Menu</h2>
+
+            <span>
+                Select a day to view the menu
+            </span>
+
+        </div>
+
+
+        <div
+            class="days"
+            id="dayButtons"
+        ></div>
+
+
+        <div class="selected-menu">
+
+            <h3 id="selectedDay">
+                Monday
+            </h3>
+
+
+            <div class="menu-items">
+
+
+                <div>
+
+                    <span>🌅</span>
+
+                    <h4>Breakfast</h4>
+
+                    <p id="weeklyBreakfast"></p>
+
+                </div>
+
+
+                <div>
+
+                    <span>☀️</span>
+
+                    <h4>Lunch</h4>
+
+                    <p id="weeklyLunch"></p>
+
+                </div>
+
+
+                <div>
+
+                    <span>🌙</span>
+
+                    <h4>Dinner</h4>
+
+                    <p id="weeklyDinner"></p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEEDBACK -->
+
+    <section id="feedback" class="section">
+
+        <div class="heading">
+
+            <p>YOUR OPINION MATTERS</p>
+
+            <h2>Give Your Feedback</h2>
+
+            <span>
+                Help us improve our food and service.
+            </span>
+
+        </div>
+
+
+        <div class="feedback-box">
+
+            <form id="feedbackForm">
+
+
+                <label>Your Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+
+                <label>Rating</label>
+
+                <div class="stars">
+
+                    <span onclick="setRating(1)">★</span>
+                    <span onclick="setRating(2)">★</span>
+                    <span onclick="setRating(3)">★</span>
+                    <span onclick="setRating(4)">★</span>
+                    <span onclick="setRating(5)">★</span>
+
+                </div>
+
+
+                <label>Your Feedback</label>
+
+                <textarea 
+    id="feedbackText"
+    rows="5"
+    placeholder="Write your feedback..." 
+    required
+></textarea>
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Submit Feedback
+                </button>
+
+
+            </form>
+
+
+            <p id="feedbackMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="contact">
+
+        <div class="heading">
+
+            <p>GET IN TOUCH</p>
+
+            <h2>Contact Us</h2>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+
+            <div class="contact-card">
+
+                <span>📞</span>
+
+                <h3>Call Us</h3>
+
+                <a href="tel:9911930953">
+                    9911930953
+                </a>
+
+                <a href="tel:6396366960">
+                    6396366960
+                </a>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                <span>✉️</span>
+
+                <h3>Email</h3>
+
+                <a
+                    href="mailto:vivektomar2887@gmail.com"
+                >
+                    vivektomar2887@gmail.com
+                </a>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                <span>📍</span>
+
+                <h3>Location</h3>
+
+                <p>
+                    Shop No. 2 (Basement),
+                    Savitri Complex,
+                    Opp. Amrapali Empire Crossing RePUBLIK,
+                    Near Kidzee School,
+                    Om Vihar Colony,
+                    Dhundeherda,
+                    Ghaziabad - 201009
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>🍃 BhojanConnect</h3>
+
+        <p>
+            Maa Santoshi Bhojan Bhandar
+        </p>
+
+        <p>
+            Pure Vegetarian • Fresh • Homely Food
+        </p>
+
+        <p>
+            © 2026 Maa Santoshi Bhojan Bhandar
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

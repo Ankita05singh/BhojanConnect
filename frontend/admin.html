@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Owner Dashboard | Maa Santoshi Bhojan Bhandar</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <h2>🍃Maa Santoshi Bhojan Bhandar</h2>
+            <p>Owner Dashboard</p>
+        </div>
+
+        <a href="index.html">
+            View Website
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <section class="heading">
+
+            <p>MESS MANAGEMENT</p>
+
+            <h1>Update Weekly Menu</h1>
+
+            <span>
+                Change the menu whenever required.
+            </span>
+
+        </section>
+
+
+        <!-- UPDATE MENU FORM -->
+
+        <section class="card">
+
+            <h2>Change Menu</h2>
+
+
+            <label for="day">
+                Select Day
+            </label>
+
+            <select id="day">
+
+                <option value="Monday">
+                    Monday
+                </option>
+
+                <option value="Tuesday">
+                    Tuesday
+                </option>
+
+                <option value="Wednesday">
+                    Wednesday
+                </option>
+
+                <option value="Thursday">
+                    Thursday
+                </option>
+
+                <option value="Friday">
+                    Friday
+                </option>
+
+                <option value="Saturday">
+                    Saturday
+                </option>
+
+                <option value="Sunday">
+                    Sunday
+                </option>
+
+            </select>
+
+
+            <label for="breakfast">
+                🌅 Breakfast
+            </label>
+
+            <input
+                type="text"
+                id="breakfast"
+                placeholder="Enter breakfast"
+            >
+
+
+            <label for="lunch">
+                ☀️ Lunch
+            </label>
+
+            <input
+                type="text"
+                id="lunch"
+                placeholder="Enter lunch"
+            >
+
+
+            <label for="dinner">
+                🌙 Dinner
+            </label>
+
+            <input
+                type="text"
+                id="dinner"
+                placeholder="Enter dinner"
+            >
+
+
+            <button id="updateBtn">
+                Update Menu
+            </button>
+
+
+            <p id="message"></p>
+
+        </section>
+
+
+        <!-- CURRENT MENU -->
+
+        <section class="current">
+
+            <h2>Current Weekly Menu</h2>
+
+            <div id="menuList"></div>
+
+        </section>
+
+    </main>
+
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

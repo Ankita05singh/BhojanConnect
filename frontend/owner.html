@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BhojanConnect | Owner Dashboard</title>
+
+    <link rel="stylesheet" href="owner.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         HEADER
+    =========================================== -->
+
+    <header>
+
+        <div class="logo">
+
+            <span>🍃</span>
+
+            <div>
+                <h2>BhojanConnect</h2>
+                <p>Maa Santoshi Bhojan Bhandar</p>
+            </div>
+
+        </div>
+
+
+        <div class="owner-title">
+
+            <span>👤</span>
+
+            <span>Owner Dashboard
+                <button
+    id="logoutBtn"
+    onclick="logout()"
+>
+    Logout
+</button>
+            </span>
+
+        </div>
+        
+
+    </header>
+
+<!-- ==========================================
+     DASHBOARD STATISTICS
+========================================== -->
+
+<section class="stats">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            📋
+        </div>
+
+        <h3 id="totalDays">
+            7
+        </h3>
+
+        <p>
+            Menu Days
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            💬
+        </div>
+
+        <h3 id="totalFeedback">
+            0
+        </h3>
+
+        <p>
+            Total Feedback
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            ⭐
+        </div>
+
+        <h3 id="averageRating">
+            0.0 ⭐
+        </h3>
+
+        <p>
+            Average Rating
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- ==========================================
+         MAIN DASHBOARD
+    =========================================== -->
+
+    <main>
+
+        <section class="dashboard">
+
+            <div class="heading">
+
+                <p>MENU MANAGEMENT</p>
+
+                <h1>Manage Weekly Menu</h1>
+
+                <span>
+                    Update breakfast, lunch and dinner
+                    for any day.
+                </span>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 SELECT DAY
+            ======================================= -->
+
+            <div class="form-group">
+
+                <label for="day">
+                    Select Day
+                </label>
+
+
+                <select id="day">
+
+                    <option value="Monday">
+                        Monday
+                    </option>
+
+                    <option value="Tuesday">
+                        Tuesday
+                    </option>
+
+                    <option value="Wednesday">
+                        Wednesday
+                    </option>
+
+                    <option value="Thursday">
+                        Thursday
+                    </option>
+
+                    <option value="Friday">
+                        Friday
+                    </option>
+
+                    <option value="Saturday">
+                        Saturday
+                    </option>
+
+                    <option value="Sunday">
+                        Sunday
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 BREAKFAST
+            ======================================= -->
+
+            <div class="form-group">
+
+                <label for="breakfast">
+                    🌅 Breakfast
+                </label>
+
+                <input
+                    type="text"
+                    id="breakfast"
+                    placeholder="Enter breakfast"
+                >
+
+            </div>
+
+
+
+            <!-- ======================================
+                 LUNCH
+            ======================================= -->
+
+            <div class="form-group">
+
+                <label for="lunch">
+                    ☀️ Lunch
+                </label>
+
+                <input
+                    type="text"
+                    id="lunch"
+                    placeholder="Enter lunch"
+                >
+
+            </div>
+
+
+
+            <!-- ======================================
+                 DINNER
+            ======================================= -->
+
+            <div class="form-group">
+
+                <label for="dinner">
+                    🌙 Dinner
+                </label>
+
+                <input
+                    type="text"
+                    id="dinner"
+                    placeholder="Enter dinner"
+                >
+
+            </div>
+
+
+<!-- ==========================================
+     TODAY'S MENU
+========================================== -->
+
+<section class="today-owner">
+
+    <div class="section-title">
+
+        <p>
+            TODAY
+        </p>
+
+        <h2>
+            Today's Menu
+        </h2>
+
+    </div>
+
+
+    <div class="today-owner-grid">
+
+        <div class="today-card">
+
+            <span>🌅</span>
+
+            <h3>
+                Breakfast
+            </h3>
+
+            <p id="todayBreakfast">
+                Loading...
+            </p>
+
+        </div>
+
+
+        <div class="today-card">
+
+            <span>☀️</span>
+
+            <h3>
+                Lunch
+            </h3>
+
+            <p id="todayLunch">
+                Loading...
+            </p>
+
+        </div>
+
+
+        <div class="today-card">
+
+            <span>🌙</span>
+
+            <h3>
+                Dinner
+            </h3>
+
+            <p id="todayDinner">
+                Loading...
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+            <!-- ======================================
+                 UPDATE BUTTON
+            ======================================= -->
+
+            <button
+                id="updateMenuBtn"
+                class="update-btn"
+                type="button"
+            >
+
+                Update Menu
+
+            </button>
+
+
+
+            <!-- ======================================
+                 MESSAGE
+            ======================================= -->
+
+            <p
+                id="message"
+                class="message"
+            ></p>
+
+
+        </section>
+        <section class="stats">
+
+    <div class="stat-card">
+
+        <span>📋</span>
+
+        <h3 id="totalDays">7</h3>
+
+        <p>Menu Days</p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>💬</span>
+
+        <h3 id="totalFeedback">0</h3>
+
+        <p>Total Feedback</p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>⭐</span>
+
+        <h3 id="averageRating">0.0</h3>
+
+        <p>Average Rating</p>
+
+    </div>
+
+</section>
+
+
+
+        <!-- ==========================================
+             CURRENT MENU PREVIEW
+        =========================================== -->
+
+        <section class="preview">
+
+            <div class="heading">
+
+                <p>CURRENT MENU</p>
+
+                <h2>Menu Preview</h2>
+
+                <span>
+                    Menu currently stored in the database
+                </span>
+
+            </div>
+
+
+            <div class="preview-card">
+
+                <h3 id="previewDay">
+                    Monday
+                </h3>
+
+
+                <div class="preview-item">
+
+                    <span>🌅</span>
+
+                    <div>
+
+                        <h4>Breakfast</h4>
+
+                        <p id="previewBreakfast">
+                            Loading...
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="preview-item">
+
+                    <span>☀️</span>
+
+                    <div>
+
+                        <h4>Lunch</h4>
+
+                        <p id="previewLunch">
+                            Loading...
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="preview-item">
+
+                    <span>🌙</span>
+
+                    <div>
+
+                        <h4>Dinner</h4>
+
+                        <p id="previewDinner">
+                            Loading...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        
+
+    </main>
+    <!-- ==========================================
+     CUSTOMER FEEDBACK
+=========================================== -->
+
+<section class="feedback-section">
+
+    <div class="heading">
+
+        <p>CUSTOMER REVIEWS</p>
+
+        <h2>Customer Feedback</h2>
+
+        <span>
+            See what customers think about our food
+            and service.
+        </span>
+
+    </div>
+
+
+    <!-- Feedback will be inserted here using JavaScript -->
+
+    <div id="feedbackList" class="feedback-list">
+
+        <p class="loading-feedback">
+            Loading feedback...
+        </p>
+
+    </div>
+    
+
+</section>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer>
+
+        <h3>🍃 BhojanConnect</h3>
+
+        <p>
+            Maa Santoshi Bhojan Bhandar
+        </p>
+
+        <p>
+            Owner Management Panel
+        </p>
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="owner.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf0;
+    color: #292929;
+}
+
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 18px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+
+header h2 {
+    font-size: 20px;
+}
+
+
+header p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+
+header a {
+    text-decoration: none;
+    color: #d97706;
+    font-weight: bold;
+}
+
+
+/* MAIN */
+
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+
+/* HEADING */
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+
+.heading p {
+    color: #d97706;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+.heading h1 {
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+
+.heading span {
+    color: #777;
+}
+
+
+/* FORM CARD */
+
+.card {
+    background: white;
+
+    max-width: 600px;
+
+    margin: auto;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 25px rgba(0,0,0,0.08);
+}
+
+
+.card h2 {
+    margin-bottom: 20px;
+}
+
+
+.card label {
+    display: block;
+
+    margin-top: 18px;
+    margin-bottom: 7px;
+
+    font-weight: bold;
+}
+
+
+.card input,
+.card select {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+}
+
+
+#updateBtn {
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #d97706;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+#updateBtn:hover {
+    background: #b45309;
+}
+
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+
+/* CURRENT MENU */
+
+.current {
+    margin-top: 50px;
+}
+
+
+.current > h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+.menu-day {
+
+    background: white;
+
+    padding: 20px;
+
+    margin-bottom: 15px;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,0.06);
+}
+
+
+.menu-day h3 {
+    color: #d97706;
+    margin-bottom: 10px;
+}
+
+
+.menu-day p {
+    margin: 7px 0;
+    color: #555;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 15px 20px;
+    }
+
+    header h2 {
+        font-size: 16px;
+    }
+
+    .heading h1 {
+        font-size: 30px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+}
