@@ -1,30 +1,31 @@
-// ==========================================
+// ======================================================
+// BHOJANCONNECT - OWNER DASHBOARD
+// ======================================================
+
+
+// ======================================================
 // CHECK OWNER LOGIN
-// ==========================================
+// ======================================================
 
 const token = localStorage.getItem("token");
 
-
 if (!token) {
-
     window.location.href = "login.html";
-
 }
 
 
-// ==========================================
+// ======================================================
 // GLOBAL MENU OBJECT
-// ==========================================
+// ======================================================
 
 let menu = {};
 
 
-// ==========================================
-// GET ELEMENTS
-// ==========================================
+// ======================================================
+// GET HTML ELEMENTS
+// ======================================================
 
-const daySelect =
-    document.getElementById("day");
+const daySelect = document.getElementById("day");
 
 const breakfastInput =
     document.getElementById("breakfast");
@@ -42,7 +43,9 @@ const message =
     document.getElementById("message");
 
 
-// Preview
+// ======================================================
+// PREVIEW ELEMENTS
+// ======================================================
 
 const previewDay =
     document.getElementById("previewDay");
@@ -57,19 +60,71 @@ const previewDinner =
     document.getElementById("previewDinner");
 
 
-// ==========================================
-// LOAD MENU
-// ==========================================
+// ======================================================
+// TODAY'S MENU ELEMENTS
+// OPTIONAL
+// ======================================================
+
+const todayBreakfast =
+    document.getElementById("todayBreakfast");
+
+const todayLunch =
+    document.getElementById("todayLunch");
+
+const todayDinner =
+    document.getElementById("todayDinner");
+
+
+// ======================================================
+// FEEDBACK ELEMENTS
+// ======================================================
+
+const feedbackList =
+    document.getElementById("feedbackList");
+
+const totalFeedback =
+    document.getElementById("totalFeedback");
+
+const averageRating =
+    document.getElementById("averageRating");
+
+
+// ======================================================
+// DAYS
+// ======================================================
+
+const days = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+];
+
+
+// ======================================================
+// GET TODAY
+// ======================================================
+
+const today =
+    days[new Date().getDay()];
+
+console.log("Today is:", today);
+
+
+// ======================================================
+// LOAD MENU FROM MYSQL
+// ======================================================
 
 async function loadMenu() {
 
     try {
 
-        const response =
-            await fetch(
-                "http://localhost:5000/api/menu"
-            );
-
+        const response = await fetch(
+            "http://localhost:5000/api/menu"
+        );
 
         if (!response.ok) {
 
@@ -79,13 +134,20 @@ async function loadMenu() {
 
         }
 
-
         const data =
             await response.json();
 
+        console.log(
+            "Menu from MySQL:",
+            data
+        );
+
+
+        // ==============================================
+        // CONVERT ARRAY INTO OBJECT
+        // ==============================================
 
         menu = {};
-
 
         data.forEach(function(item) {
 
@@ -106,12 +168,22 @@ async function loadMenu() {
 
 
         console.log(
-            "Menu:",
+            "Menu object:",
             menu
         );
 
 
+        // ==============================================
+        // SHOW SELECTED DAY
+        // ==============================================
+
         showSelectedDay();
+
+
+        // ==============================================
+        // SHOW TODAY'S MENU
+        // Only if today's elements exist in HTML
+        // ==============================================
 
         showTodayMenu();
 
@@ -120,72 +192,107 @@ async function loadMenu() {
     catch (error) {
 
         console.error(
-            "Menu error:",
+            "Error loading menu:",
             error
         );
 
+        if (message) {
 
-        message.textContent =
-            "Unable to load menu.";
+            message.textContent =
+                "Unable to load menu.";
 
-        message.style.color =
-            "red";
+            message.style.color =
+                "red";
+
+        }
 
     }
 
 }
 
 
-// ==========================================
+// ======================================================
 // SHOW SELECTED DAY
-// ==========================================
+// ======================================================
 
 function showSelectedDay() {
 
-    const day =
+    if (!daySelect) {
+        return;
+    }
+
+
+    const selectedDay =
         daySelect.value;
 
-    const food =
-        menu[day];
 
+    const food =
+        menu[selectedDay];
+
+
+    console.log(
+        "Selected day:",
+        selectedDay
+    );
+
+
+    console.log(
+        "Selected menu:",
+        food
+    );
+
+
+    // ==================================================
+    // MENU DOES NOT EXIST
+    // ==================================================
 
     if (!food) {
 
-        breakfastInput.value = "";
+        if (breakfastInput)
+            breakfastInput.value = "";
 
-        lunchInput.value = "";
+        if (lunchInput)
+            lunchInput.value = "";
 
-        dinnerInput.value = "";
+        if (dinnerInput)
+            dinnerInput.value = "";
 
-        previewDay.textContent =
-            day;
 
-        previewBreakfast.textContent =
-            "No menu available";
-
-        previewLunch.textContent =
-            "No menu available";
-
-        previewDinner.textContent =
-            "No menu available";
+        updatePreview(
+            selectedDay,
+            "No menu available",
+            "No menu available",
+            "No menu available"
+        );
 
         return;
 
     }
 
 
-    breakfastInput.value =
-        food.breakfast;
+    // ==================================================
+    // PUT DATABASE DATA INTO INPUTS
+    // ==================================================
 
-    lunchInput.value =
-        food.lunch;
+    if (breakfastInput)
+        breakfastInput.value =
+            food.breakfast;
 
-    dinnerInput.value =
-        food.dinner;
+    if (lunchInput)
+        lunchInput.value =
+            food.lunch;
 
+    if (dinnerInput)
+        dinnerInput.value =
+            food.dinner;
+
+
+    // ==================================================
+    // UPDATE PREVIEW
+    // ==================================================
 
     updatePreview(
-        day,
+        selectedDay,
         food.breakfast,
         food.lunch,
         food.dinner
@@ -194,9 +301,9 @@ function showSelectedDay() {
 }
 
 
-// ==========================================
-// PREVIEW
-// ==========================================
+// ======================================================
+// UPDATE PREVIEW
+// ======================================================
 
 function updatePreview(
     day,
@@ -205,243 +312,247 @@ function updatePreview(
     dinner
 ) {
 
-    previewDay.textContent =
-        day;
+    if (previewDay) {
 
-    previewBreakfast.textContent =
-        breakfast;
+        previewDay.textContent =
+            day;
 
-    previewLunch.textContent =
-        lunch;
+    }
 
-    previewDinner.textContent =
-        dinner;
+
+    if (previewBreakfast) {
+
+        previewBreakfast.textContent =
+            breakfast;
+
+    }
+
+
+    if (previewLunch) {
+
+        previewLunch.textContent =
+            lunch;
+
+    }
+
+
+    if (previewDinner) {
+
+        previewDinner.textContent =
+            dinner;
+
+    }
 
 }
 
 
-// ==========================================
-// TODAY'S MENU
-// ==========================================
+// ======================================================
+// SHOW TODAY'S MENU
+// ======================================================
 
 function showTodayMenu() {
 
-    const days = [
-
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-
-    ];
-
-
-    const today =
-        days[new Date().getDay()];
+    console.log(
+        "Loading today's menu for:",
+        today
+    );
 
 
     const food =
         menu[today];
 
 
-    const todayDay =
-        document.getElementById(
-            "todayDay"
+    console.log(
+        "Today's food:",
+        food
+    );
+
+
+    // ==================================================
+    // IMPORTANT:
+    // Your current owner.html does NOT have these
+    // elements. Therefore we safely stop here.
+    // ==================================================
+
+    if (
+        !todayBreakfast &&
+        !todayLunch &&
+        !todayDinner
+    ) {
+
+        console.log(
+            "Today's menu section is not present in owner.html"
         );
-
-    const todayBreakfast =
-        document.getElementById(
-            "todayBreakfast"
-        );
-
-    const todayLunch =
-        document.getElementById(
-            "todayLunch"
-        );
-
-    const todayDinner =
-        document.getElementById(
-            "todayDinner"
-        );
-
-
-    if (!todayDay) {
 
         return;
 
     }
 
 
-    todayDay.textContent =
-        today;
-
+    // ==================================================
+    // NO MENU
+    // ==================================================
 
     if (!food) {
 
-        todayBreakfast.textContent =
-            "Not available";
+        if (todayBreakfast)
+            todayBreakfast.textContent =
+                "No menu available";
 
-        todayLunch.textContent =
-            "Not available";
+        if (todayLunch)
+            todayLunch.textContent =
+                "No menu available";
 
-        todayDinner.textContent =
-            "Not available";
+        if (todayDinner)
+            todayDinner.textContent =
+                "No menu available";
 
         return;
 
     }
 
 
-    todayBreakfast.textContent =
-        food.breakfast;
+    // ==================================================
+    // DISPLAY TODAY'S FOOD
+    // ==================================================
 
-    todayLunch.textContent =
-        food.lunch;
+    if (todayBreakfast)
+        todayBreakfast.textContent =
+            food.breakfast;
 
-    todayDinner.textContent =
-        food.dinner;
+    if (todayLunch)
+        todayLunch.textContent =
+            food.lunch;
+
+    if (todayDinner)
+        todayDinner.textContent =
+            food.dinner;
+
+
+    console.log(
+        "Today's menu displayed successfully"
+    );
 
 }
 
 
-// ==========================================
-// DAY CHANGE
-// ==========================================
+// ======================================================
+// DAY CHANGE EVENT
+// ======================================================
 
-daySelect.addEventListener(
-    "change",
-    function() {
+if (daySelect) {
 
-        message.textContent = "";
+    daySelect.addEventListener(
+        "change",
+        function() {
 
-        showSelectedDay();
-
-    }
-);
-
-
-// ==========================================
-// UPDATE MENU
-// ==========================================
-
-updateMenuBtn.addEventListener(
-    "click",
-    async function() {
+            console.log(
+                "Day changed:",
+                daySelect.value
+            );
 
 
-        const day =
-            daySelect.value;
+            if (message) {
 
-        const breakfast =
-            breakfastInput.value.trim();
+                message.textContent = "";
 
-        const lunch =
-            lunchInput.value.trim();
-
-        const dinner =
-            dinnerInput.value.trim();
+            }
 
 
-        // Validation
-
-        if (
-            !day ||
-            !breakfast ||
-            !lunch ||
-            !dinner
-        ) {
-
-            message.textContent =
-                "Please fill all menu fields.";
-
-            message.style.color =
-                "red";
-
-            return;
+            showSelectedDay();
 
         }
+    );
+
+}
 
 
-        const menuData = {
+// ======================================================
+// UPDATE MENU
+// ======================================================
 
-            day: day,
+if (updateMenuBtn) {
 
-            breakfast: breakfast,
-
-            lunch: lunch,
-
-            dinner: dinner
-
-        };
+    updateMenuBtn.addEventListener(
+        "click",
+        async function() {
 
 
-        updateMenuBtn.disabled =
-            true;
+            // ==========================================
+            // GET VALUES
+            // ==========================================
 
-        updateMenuBtn.textContent =
-            "Updating...";
-
-
-        try {
-
-            const response =
-                await fetch(
-                    "http://localhost:5000/api/menu",
-                    {
-
-                        method: "POST",
-
-                        headers: {
-
-                            "Content-Type":
-                                "application/json",
-
-                            "Authorization":
-                                "Bearer " + token
-
-                        },
-
-                        body:
-                            JSON.stringify(
-                                menuData
-                            )
-
-                    }
-                );
+            const day =
+                daySelect.value;
 
 
-            const result =
-                await response.json();
+            const breakfast =
+                breakfastInput.value.trim();
 
+
+            const lunch =
+                lunchInput.value.trim();
+
+
+            const dinner =
+                dinnerInput.value.trim();
+
+
+            console.log(
+                "Updating menu:",
+                {
+                    day,
+                    breakfast,
+                    lunch,
+                    dinner
+                }
+            );
+
+
+            // ==========================================
+            // VALIDATION
+            // ==========================================
 
             if (
-                response.status === 401 ||
-                response.status === 403
+                !day ||
+                !breakfast ||
+                !lunch ||
+                !dinner
             ) {
 
-                logout();
+                if (message) {
+
+                    message.textContent =
+                        "Please fill all menu fields.";
+
+                    message.style.color =
+                        "red";
+
+                }
 
                 return;
 
             }
 
 
-            if (!response.ok) {
+            // ==========================================
+            // DISABLE BUTTON
+            // ==========================================
 
-                throw new Error(
-                    result.message ||
-                    "Unable to update menu"
-                );
+            updateMenuBtn.disabled =
+                true;
 
-            }
+            updateMenuBtn.textContent =
+                "Updating...";
 
 
-            // Update local object
+            // ==========================================
+            // DATA TO SEND
+            // ==========================================
 
-            menu[day] = {
+            const menuData = {
+
+                day: day,
 
                 breakfast:
                     breakfast,
@@ -455,72 +566,219 @@ updateMenuBtn.addEventListener(
             };
 
 
-            updatePreview(
-                day,
-                breakfast,
-                lunch,
-                dinner
+            console.log(
+                "Sending menu:",
+                menuData
             );
 
 
-            showTodayMenu();
+            try {
 
 
-            message.textContent =
-                result.message ||
-                "Menu updated successfully!";
+                // ======================================
+                // SEND TO BACKEND
+                // ======================================
 
-            message.style.color =
-                "green";
+                const response =
+                    await fetch(
+                        "http://localhost:5000/api/menu",
+                        {
 
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json",
+
+                                "Authorization":
+                                    "Bearer " + token
+
+                            },
+
+                            body:
+                                JSON.stringify(
+                                    menuData
+                                )
+
+                        }
+                    );
+
+
+                // ======================================
+                // GET SERVER RESPONSE
+                // ======================================
+
+                const result =
+                    await response.json();
+
+
+                console.log(
+                    "Server response:",
+                    result
+                );
+
+
+                // ======================================
+                // SUCCESS
+                // ======================================
+
+                if (response.ok) {
+
+
+                    // Update local object
+
+                    menu[day] = {
+
+                        breakfast:
+                            breakfast,
+
+                        lunch:
+                            lunch,
+
+                        dinner:
+                            dinner
+
+                    };
+
+
+                    // Update preview
+
+                    updatePreview(
+                        day,
+                        breakfast,
+                        lunch,
+                        dinner
+                    );
+
+
+                    // Update today's section
+                    // if it exists
+
+                    if (day === today) {
+
+                        showTodayMenu();
+
+                    }
+
+
+                    // Success message
+
+                    if (message) {
+
+                        message.textContent =
+                            result.message ||
+                            `${day} menu updated successfully`;
+
+                        message.style.color =
+                            "green";
+
+                    }
+
+
+                    console.log(
+                        "Menu updated successfully!"
+                    );
+
+                }
+
+
+                // ======================================
+                // ERROR FROM SERVER
+                // ======================================
+
+                else {
+
+                    if (message) {
+
+                        message.textContent =
+                            result.message ||
+                            "Unable to update menu.";
+
+                        message.style.color =
+                            "red";
+
+                    }
+
+
+                    console.error(
+                        "Server error:",
+                        result
+                    );
+
+                }
+
+            }
+
+
+            catch (error) {
+
+                console.error(
+                    "Update menu error:",
+                    error
+                );
+
+
+                if (message) {
+
+                    message.textContent =
+                        "Unable to connect to the server.";
+
+                    message.style.color =
+                        "red";
+
+                }
+
+            }
+
+
+            // ==========================================
+            // ENABLE BUTTON
+            // ==========================================
+
+            updateMenuBtn.disabled =
+                false;
+
+            updateMenuBtn.textContent =
+                "Update Menu";
 
         }
+    );
 
-        catch (error) {
-
-            console.error(
-                error
-            );
+}
 
 
-            message.textContent =
-                error.message ||
-                "Unable to connect to server.";
-
-            message.style.color =
-                "red";
-
-        }
-
-
-        updateMenuBtn.disabled =
-            false;
-
-        updateMenuBtn.textContent =
-            "Update Menu";
-
-    }
-);
-
-
-// ==========================================
-// LOAD FEEDBACK
-// ==========================================
+// ======================================================
+// LOAD CUSTOMER FEEDBACK
+// ======================================================
 
 async function loadFeedback() {
 
-    const feedbackList =
-        document.getElementById(
-            "feedbackList"
-        );
+
+    // If feedback container doesn't exist,
+    // don't continue
+
+    if (!feedbackList) {
+
+        return;
+
+    }
 
 
     try {
+
+
+        console.log(
+            "Loading customer feedback..."
+        );
+
 
         const response =
             await fetch(
                 "http://localhost:5000/api/feedback",
                 {
+
+                    method: "GET",
 
                     headers: {
 
@@ -533,14 +791,41 @@ async function loadFeedback() {
             );
 
 
-        if (
-            response.status === 401 ||
-            response.status === 403
-        ) {
+        // ==============================================
+        // CHECK RESPONSE
+        // ==============================================
 
-            logout();
+        if (!response.ok) {
 
-            return;
+
+            if (response.status === 401 ||
+                response.status === 403) {
+
+                console.error(
+                    "Owner authentication failed."
+                );
+
+
+                feedbackList.innerHTML = `
+
+                    <p class="no-feedback">
+
+                        Session expired.
+                        Please login again.
+
+                    </p>
+
+                `;
+
+
+                return;
+
+            }
+
+
+            throw new Error(
+                "Failed to load feedback"
+            );
 
         }
 
@@ -549,80 +834,90 @@ async function loadFeedback() {
             await response.json();
 
 
+        console.log(
+            "Feedback from MySQL:",
+            feedback
+        );
+
+
+        // ==============================================
+        // CLEAR OLD FEEDBACK
+        // ==============================================
+
         feedbackList.innerHTML = "";
 
 
-        // ==========================================
-        // STATISTICS
-        // ==========================================
-
-        const total =
-            feedback.length;
-
-
-        let totalRating = 0;
-
-
-        feedback.forEach(function(item) {
-
-            totalRating +=
-                Number(item.rating);
-
-        });
-
-
-        const average =
-            total > 0
-                ? (totalRating / total).toFixed(1)
-                : "0.0";
-
-
-        const totalFeedback =
-            document.getElementById(
-                "totalFeedback"
-            );
-
-
-        const averageRating =
-            document.getElementById(
-                "averageRating"
-            );
-
+        // ==============================================
+        // UPDATE TOTAL FEEDBACK
+        // ==============================================
 
         if (totalFeedback) {
 
             totalFeedback.textContent =
-                total;
+                feedback.length;
 
         }
 
 
-        if (averageRating) {
+        // ==============================================
+        // CALCULATE AVERAGE RATING
+        // ==============================================
 
-            averageRating.textContent =
-                average + " ⭐";
+        if (feedback.length > 0) {
+
+
+            let totalRating = 0;
+
+
+            feedback.forEach(
+                function(item) {
+
+                    totalRating +=
+                        Number(item.rating);
+
+                }
+            );
+
+
+            const average =
+                totalRating /
+                feedback.length;
+
+
+            if (averageRating) {
+
+                averageRating.textContent =
+                    average.toFixed(1) + " ⭐";
+
+            }
+
+        }
+
+        else {
+
+            if (averageRating) {
+
+                averageRating.textContent =
+                    "0.0 ⭐";
+
+            }
 
         }
 
 
-        // ==========================================
+        // ==============================================
         // NO FEEDBACK
-        // ==========================================
+        // ==============================================
 
         if (feedback.length === 0) {
 
             feedbackList.innerHTML = `
 
-                <div class="no-feedback">
+                <p class="no-feedback">
 
-                    <h3>No feedback yet</h3>
+                    No feedback available yet.
 
-                    <p>
-                        Customer feedback will
-                        appear here.
-                    </p>
-
-                </div>
+                </p>
 
             `;
 
@@ -631,117 +926,171 @@ async function loadFeedback() {
         }
 
 
-        // ==========================================
-        // CREATE FEEDBACK CARDS
-        // ==========================================
+        // ==============================================
+        // DISPLAY FEEDBACK
+        // ==============================================
 
-        feedback.forEach(function(item) {
-
-
-            let stars = "";
+        feedback.forEach(
+            function(item) {
 
 
-            for (
-                let i = 1;
-                i <= 5;
-                i++
-            ) {
+                // ======================================
+                // CREATE CARD
+                // ======================================
 
-                if (
-                    i <=
-                    Number(item.rating)
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.classList.add(
+                    "feedback-card"
+                );
+
+
+                // ======================================
+                // NAME
+                // ======================================
+
+                const name =
+                    document.createElement(
+                        "h3"
+                    );
+
+                name.textContent =
+                    item.name || "Anonymous";
+
+
+                // ======================================
+                // RATING
+                // ======================================
+
+                const rating =
+                    document.createElement(
+                        "div"
+                    );
+
+                rating.classList.add(
+                    "feedback-rating"
+                );
+
+
+                let stars = "";
+
+
+                for (
+                    let i = 1;
+                    i <= 5;
+                    i++
                 ) {
 
-                    stars += "★";
+                    if (
+                        i <= Number(item.rating)
+                    ) {
 
-                }
-
-                else {
-
-                    stars += "☆";
-
-                }
-
-            }
-
-
-            const date =
-                new Date(
-                    item.created_at
-                ).toLocaleDateString(
-                    "en-IN",
-                    {
-
-                        day: "numeric",
-
-                        month: "short",
-
-                        year: "numeric"
+                        stars += "★";
 
                     }
+
+                    else {
+
+                        stars += "☆";
+
+                    }
+
+                }
+
+
+                rating.textContent =
+                    stars;
+
+
+                // ======================================
+                // MESSAGE
+                // ======================================
+
+                const text =
+                    document.createElement(
+                        "p"
+                    );
+
+                text.classList.add(
+                    "feedback-text"
+                );
+
+                text.textContent =
+                    `"${item.message || ""}"`;
+
+
+                // ======================================
+                // DATE
+                // ======================================
+
+                const dateElement =
+                    document.createElement(
+                        "p"
+                    );
+
+                dateElement.classList.add(
+                    "feedback-date"
                 );
 
 
-            const card =
-                document.createElement(
-                    "div"
+                if (item.created_at) {
+
+                    dateElement.textContent =
+                        new Date(
+                            item.created_at
+                        ).toLocaleDateString(
+                            "en-IN",
+                            {
+
+                                day: "numeric",
+
+                                month: "short",
+
+                                year: "numeric"
+
+                            }
+                        );
+
+                }
+
+
+                // ======================================
+                // ADD ELEMENTS TO CARD
+                // ======================================
+
+                card.appendChild(name);
+
+                card.appendChild(rating);
+
+                card.appendChild(text);
+
+                card.appendChild(
+                    dateElement
                 );
 
 
-            card.className =
-                "feedback-card";
+                // ======================================
+                // ADD CARD TO PAGE
+                // ======================================
 
+                feedbackList.appendChild(
+                    card
+                );
 
-            card.innerHTML = `
-
-                <div class="feedback-top">
-
-                    <div>
-
-                        <h3>
-                            ${item.name}
-                        </h3>
-
-                        <div
-                            class="feedback-rating"
-                        >
-                            ${stars}
-                        </div>
-
-                    </div>
-
-                    <button
-                        class="delete-btn"
-                        onclick="deleteFeedback(${item.id})"
-                    >
-                        🗑️ Delete
-                    </button>
-
-                </div>
-
-                <p class="feedback-text">
-                    "${item.message}"
-                </p>
-
-                <p class="feedback-date">
-                    ${date}
-                </p>
-
-            `;
-
-
-            feedbackList.appendChild(
-                card
-            );
-
-        });
+            }
+        );
 
     }
+
 
     catch (error) {
 
         console.error(
-            "Feedback error:",
+            "Error loading feedback:",
             error
         );
 
@@ -749,7 +1098,9 @@ async function loadFeedback() {
         feedbackList.innerHTML = `
 
             <p class="no-feedback">
+
                 Unable to load feedback.
+
             </p>
 
         `;
@@ -759,102 +1110,9 @@ async function loadFeedback() {
 }
 
 
-// ==========================================
-// DELETE FEEDBACK
-// ==========================================
-
-async function deleteFeedback(id) {
-
-    const confirmDelete =
-        confirm(
-            "Are you sure you want to delete this feedback?"
-        );
-
-
-    if (!confirmDelete) {
-
-        return;
-
-    }
-
-
-    try {
-
-        const response =
-            await fetch(
-                `http://localhost:5000/api/feedback/${id}`,
-                {
-
-                    method: "DELETE",
-
-                    headers: {
-
-                        "Authorization":
-                            "Bearer " + token
-
-                    }
-
-                }
-            );
-
-
-        const result =
-            await response.json();
-
-
-        if (
-            response.status === 401 ||
-            response.status === 403
-        ) {
-
-            logout();
-
-            return;
-
-        }
-
-
-        if (!response.ok) {
-
-            alert(
-                result.message ||
-                "Unable to delete feedback."
-            );
-
-            return;
-
-        }
-
-
-        alert(
-            "Feedback deleted successfully!"
-        );
-
-
-        loadFeedback();
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "Delete feedback error:",
-            error
-        );
-
-
-        alert(
-            "Unable to connect to server."
-        );
-
-    }
-
-}
-
-
-// ==========================================
+// ======================================================
 // LOGOUT
-// ==========================================
+// ======================================================
 
 function logout() {
 
@@ -873,9 +1131,14 @@ function logout() {
 }
 
 
-// ==========================================
-// START
-// ==========================================
+// ======================================================
+// START APPLICATION
+// ======================================================
+
+console.log(
+    "BhojanConnect Owner Dashboard started"
+);
+
 
 loadMenu();
 
